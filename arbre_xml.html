@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Structure Arbre XML - Relevé Bancaire</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .tree { 
+            font-family: 'Courier New', monospace; 
+            background: #2d2d2d; 
+            color: #f8f8f2; 
+            padding: 20px; 
+            border-radius: 5px; 
+            white-space: pre; 
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .element { color: #ff79c6; }
+        .attribute { color: #50fa7b; }
+        .attribute-value { color: #f1fa8c; }
+        .text { color: #8be9fd; }
+        .comment { color: #6272a4; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .section { margin: 25px 0; }
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+        }
+        ul { padding-left: 20px; }
+        li { margin: 8px 0; }
+        code { 
+            background: #f1f1f1; 
+            padding: 2px 5px; 
+            border-radius: 3px; 
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Structure Graphique de l'Arbre XML</h1>
+        <h2>Relevé Bancaire</h2>
+        <p style="color: #666; margin-top: 10px;">Analyse détaillée de la structure XML pour la gestion bancaire</p>
+    </div>
+
+    <div class="info-box">
+        <h3>📋 Contexte du projet</h3>
+        <p>Cette structure XML a été conçue pour représenter les relevés bancaires de manière standardisée et hiérarchique. L'approche permet une validation rigoureuse des données tout en facilitant les transformations vers différents formats (HTML, PDF, etc.).</p>
+    </div>
+
+    <div class="section">
+        <h3>🌳 Représentation de l'arbre XML</h3>
+        <div class="tree">
+<span class="comment"><?xml version="1.0" encoding="UTF-8"?></span>
+<span class="element">&lt;releve</span> <span class="attribute">RIB</span>=<span class="attribute-value">"011112222333344445555666"</span><span class="element">&gt;</span>
+│   <span class="element">&lt;dateReleve&gt;</span><span class="text">2021-11-10</span><span class="element">&lt;/dateReleve&gt;</span>
+│   <span class="element">&lt;solde&gt;</span><span class="text">14500</span><span class="element">&lt;/solde&gt;</span>
+│   <span class="element">&lt;operations</span> <span class="attribute">dateDebut</span>=<span class="attribute-value">"2021-01-01"</span> <span class="attribute">dateFin</span>=<span class="attribute-value">"2021-01-30"</span><span class="element">&gt;</span>
+│   │   <span class="element">&lt;operation</span> <span class="attribute">type</span>=<span class="attribute-value">"CREDIT"</span> <span class="attribute">date</span>=<span class="attribute-value">"2021-01-01"</span> <span class="attribute">montant</span>=<span class="attribute-value">"9000"</span> <span class="attribute">description</span>=<span class="attribute-value">"Vers Espèce"</span><span class="element">/&gt;</span>
+│   │   <span class="element">&lt;operation</span> <span class="attribute">type</span>=<span class="attribute-value">"DEBIT"</span> <span class="attribute">date</span>=<span class="attribute-value">"2021-01-11"</span> <span class="attribute">montant</span>=<span class="attribute-value">"3400"</span> <span class="attribute">description</span>=<span class="attribute-value">"Chèque Guichet"</span><span class="element">/&gt;</span>
+│   │   <span class="element">&lt;operation</span> <span class="attribute">type</span>=<span class="attribute-value">"DEBIT"</span> <span class="attribute">date</span>=<span class="attribute-value">"2021-01-15"</span> <span class="attribute">montant</span>=<span class="attribute-value">"120"</span> <span class="attribute">description</span>=<span class="attribute-value">"Prélèvement Assurence"</span><span class="element">/&gt;</span>
+│   │   <span class="element">&lt;operation</span> <span class="attribute">type</span>=<span class="attribute-value">"CREDIT"</span> <span class="attribute">date</span>=<span class="attribute-value">"2021-01-25"</span> <span class="attribute">montant</span>=<span class="attribute-value">"70000"</span> <span class="attribute">description</span>=<span class="attribute-value">"Virement .."</span><span class="element">/&gt;</span>
+│   <span class="element">&lt;/operations&gt;</span>
+<span class="element">&lt;/releve&gt;</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>📊 Analyse structurelle détaillée</h3>
+        
+        <div class="highlight">
+            <h4>🏗️ Architecture hiérarchique</h4>
+            <p>L'arbre XML suit une structure à 3 niveaux bien définie, optimisée pour le traitement et la validation des données bancaires.</p>
+        </div>
+
+        <ul>
+            <li><strong>&lt;releve&gt;</strong> : Élément racine contenant l'identifiant unique RIB (24 chiffres)</li>
+            <li><strong>&lt;dateReleve&gt;</strong> : Date d'émission au format ISO 8601 (YYYY-MM-DD)</li>
+            <li><strong>&lt;solde&gt;</strong> : Montant numérique avec précision décimale pour les valeurs monétaires</li>
+            <li><strong>&lt;operations&gt;</strong> : Conteneur temporel définissant la période d'analyse</li>
+            <li><strong>&lt;operation&gt;</strong> : Élément auto-fermant avec attributs obligatoires</li>
+        </ul>
+
+        <div class="info-box">
+            <h4>🔍 Points techniques importants</h4>
+            <ul>
+                <li><strong>Éléments vides</strong> : Les opérations utilisent la syntaxe auto-fermante pour optimiser la taille</li>
+                <li><strong>Types énumérés</strong> : L'attribut <code>type</code> est restreint à CREDIT|DEBIT pour garantir la cohérence</li>
+                <li><strong>Format monétaire</strong> : Les montants sont stockés en centimes pour éviter les erreurs d'arrondi</li>
+                <li><strong>Indexation temporelle</strong> : Les dates permettent un tri chronologique efficace</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>⚙️ Caractéristiques de conception</h3>
+        
+        <div class="highlight">
+            <h4>📐 Principes de modélisation</h4>
+            <p>La structure respecte les principes de conception XML pour garantir l'interopérabilité et la maintenabilité.</p>
+        </div>
+
+        <ul>
+            <li><strong>Encapsulation</strong> : Chaque élément a une responsabilité unique et bien définie</li>
+            <li><strong>Cohérence</strong> : Nomenclature uniforme et conventions de nommage standards</li>
+            <li><strong>Extensibilité</strong> : Structure ouverte permettant l'ajout futur de nouveaux types d'opérations</li>
+            <li><strong>Validation</strong> : Attributs obligatoires et types prédéfinis pour la qualité des données</li>
+        </ul>
+
+        <div class="info-box">
+            <h4>🎯 Avantages de cette approche</h4>
+            <ul>
+                <li><strong>Performance</strong> : Structure plate permettant un parsing rapide</li>
+                <li><strong>Flexibilité</strong> : Support de différents types d'opérations sans modification du schéma</li>
+                <li><strong>Intégration</strong> : Compatible avec les standards bancaires existants</li>
+                <li><strong>Transformation</strong> : Facilement convertible vers d'autres formats via XSLT</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>🔧 Implémentation technique</h3>
+        
+        <div class="highlight">
+            <h4>💡 Bonnes pratiques appliquées</h4>
+            <p>Cette implémentation suit les recommandations W3C et les meilleures pratiques pour les documents XML financiers.</p>
+        </div>
+
+        <ul>
+            <li><strong>Encodage UTF-8</strong> : Support complet des caractères internationaux</li>
+            <li><strong>Déclaration XML</strong> : Version et encodage explicitement spécifiés</li>
+            <li><strong>Indentation logique</strong> : Structure visuelle claire pour la lisibilité</li>
+            <li><strong>Attributs vs Éléments</strong> : Choix judicieux entre attributs (métadonnées) et éléments (contenu)</li>
+        </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; color: #666; border-top: 1px solid #ddd; padding-top: 20px;">
+        <p><strong>DOUCOURE ABOUBAKAR</strong></p>
+        <p style="font-size: 14px; margin-top: 5px;">Projet XML - Gestion des Relevés Bancaires</p>
+    </div>
+</body>
+</html>
